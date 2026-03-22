@@ -2,7 +2,7 @@
 
 This project is a LinkedIn-style social media backend built using a **Microservices Architecture**.  
 It supports user authentication, posts, connections, notifications, and file uploads.  
-The system uses Kafka for asynchronous communication and is containerized using Docker and deployed on Kubernetes.
+The system uses Kafka for asynchronous communication and is containerized using Docker, Docker Compose, and deployed on Kubernetes.
 
 ---
 
@@ -11,12 +11,15 @@ The system uses Kafka for asynchronous communication and is containerized using 
 - Spring Boot
 - Spring Cloud
 - Eureka Discovery Server
-- API Gateway
+- Spring Cloud API Gateway
 - Apache Kafka
-- MySQL
+- PostgreSQL
+- Neo4j
 - Docker
+- Docker Compose
 - Kubernetes
-- Google Cloud Storage / Cloudinary
+- Cloudinary / Google Cloud Storage
+- Maven
 
 ---
 
@@ -40,17 +43,25 @@ The system uses Kafka for asynchronous communication and is containerized using 
 - Notifications
 - Image Upload
 - Microservices Communication using Kafka
+- Service Discovery using Eureka
+- API Gateway Routing
 - Dockerized Services
+- Docker Compose Setup
 - Kubernetes Deployment
 
 ---
 
 ## Microservices Architecture
 
-The system is built using Spring Boot microservices architecture.
-All services register with Eureka Discovery Server and are accessed through API Gateway.
-Kafka is used for asynchronous communication between services.
-Each service has its own database and the uploader service stores files in cloud storage.
+The system is built using Spring Boot microservices architecture.  
+All services register with Eureka Discovery Server and are accessed through API Gateway.  
+Kafka is used for asynchronous communication between services.  
+Each service has its own database:
+- PostgreSQL for User, Posts, Notification services
+- Neo4j for Connections service
+- Cloud Storage for file uploads
+
+---
 
 ## Architecture Diagram
 ![Architecture1](images/architecture1.png)
@@ -58,6 +69,18 @@ Each service has its own database and the uploader service stores files in cloud
 
 ---
 
-## Run Using Docker
+## Run Using Docker Compose
+
+Start all services:
 ```bash
-docker-compose up --build
+docker compose up -d
+```
+
+---
+
+## Kubernetes Deployment
+
+Apply Kubernetes configuration:
+```bash
+kubectl apply -f k8s/
+```
